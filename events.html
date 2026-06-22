@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events - Youth CEOs Network of Zimbabwe</title>
+    <link rel="icon" type="image/png" href="ceo logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+
+       <nav class="main-nav">
+    <div class="container nav-flex">
+        
+        <div class="logo">
+            <a href="#" class="logo-link">
+                <img src="ceo logo.png" alt="Company Logo" class="nav-logo">
+                <h2 class="logo-text">Youth CEOs<span> Network of Zimbabwe</span></h2>
+            </a>
+        </div>
+
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="aboutus.html">About Us</a></li>
+            
+            <li><a href="events.html" class="active">Events</a></li>
+             <li><a href="joinus.html" class="btn">Join Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+           
+        </ul>
+
+    </div>
+</nav>
+    
+    <section class="hero hero-small">
+        <video autoplay muted loop playsinline class="hero-video">
+            <source src="./hero-video.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <div class="hero-overlay">
+            <div class="container">
+                <h1>Discover Our <br> <span>Exciting Events.</span></h1>
+                <p>Join us for networking events, workshops, and seminars designed to empower young CEOs and entrepreneurs in Zimbabwe.</p>
+                
+                <div class="hero-btns">
+                    <a href="joinus.html" class="btn-primary">Join Our Events <i class="fas fa-arrow-right"></i></a>
+                    <a href="contact.html" class="btn-secondary">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <main>
+        <section class="events-section">
+            <div class="container">
+                <h1>Our Events</h1>
+                <p style="text-align: center;">Check out some of our past and upcoming events. Stay tuned for more exciting activities!</p>
+                <div class="events-gallery">
+                   
+                    <div class="event-item">
+                        <img src="nys.jpeg" alt="National Youth Symposium" class="event-image">
+                        <h3>National Youth Symposium</h3>
+                        <p>Youth CEOs Network of Zimbabwe(YCNZ) joined the National Youth Symposium where President Emmerson Mnangagwa launched the National Youth Empowerment Strategy 2026–2030. 
+The National Youth Symposium 2025 brought together hundreds of young people, government leaders, and development partners under the theme “Empower the Youth, Secure the Future.”
+The event marked a milestone in Zimbabwe’s youth agenda as President Emmerson Mnangagwa launched the National Youth Empowerment Strategy 2026–2030, a roadmap to guide structured youth development programmes across the country.
+
+</p>
+ <!-- Styled Button 1: National Youth Symposium -->
+<div class="button-wrapper">
+  <a href="https://photos.app.goo.gl/SxGCKxS5XuRdQQTcA" class="event-photo-btn">
+    VIEW EVENT PHOTOS
+  </a>
+</div>
+                    </div>
+                   
+                    <div class="event-item">
+                        <img src="big (3).jpeg" alt="Buy Local Content Conference" class="event-image">
+                        <h3>Buy Local Content Conference</h3>
+                        <p>As the Youth CEOs Network of Zimbabwe (YCNZ), we attended the national platform bringing together policymakers, industry leaders, corporates, SMEs, retailers, and consumers to advance Zimbabwe’s Buy Local agenda and strengthen the domestic economy.
+
+The conference focused on practical strategies to grow local markets, enhance the competitiveness of Zimbabwean products, and promote value chain collaboration. It provided a unique opportunity for stakeholders to engage, share insights, and align on actions driving jobs, wealth creation, and national pride.
+
+The event was graced by Hon. Jacob Mudenda, Speaker of the National Assembly, who attended as the Guest of Honour.
+
+Our delegation benefited from direct engagement with key decision-makers, market insights, and networking opportunities to unlock partnerships and business growth. The conference was an essential platform for everyone committed to supporting Zimbabwe’s local industries.</p>
+<!-- Styled Button 2: Buy Local Content Conference -->
+<div class="button-wrapper">
+  <a href="https://photos.app.goo.gl/SxGCKxS5XuRdQQTcA" class="event-photo-btn">
+    VIEW EVENT PHOTOS
+  </a>
+</div>
+                    </div>
+                   
+            </div>
+        </section>
+    </main>
+
+</body>
+<footer class="minimal-footer">
+    <div class="container text-center">
+        <div class="footer-logo-wrap">
+            <img src="ceo logo.png" alt="Logo" class="footer-main-logo">
+            <h2 class="footer-brand-name">Youth CEOs Network of Zimbabwe</h2>
+        </div>
+
+        <div class="footer-social-circles">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+
+        <p class="copyright-text">© 2026 – Youth CEOs Network of Zimbabwe & Nam Inc.All Rights Reserved</p>
+    </div>
+</footer>
+
+<script>
+    // Hamburger Menu Toggle
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+
+    if (hamburger && navLinks) {
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        // Close menu when a link is clicked
+        const links = navLinks.querySelectorAll('a');
+        links.forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('active');
+            });
+        });
+    }
+</script>
+
+</html>

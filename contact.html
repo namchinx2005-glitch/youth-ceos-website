@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Youth CEOs Network of Zimbabwe</title>
+    <link rel="icon" type="image/png" href="ceo logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+
+       <nav class="main-nav">
+            <div class="container nav-flex">
+                <div class="logo">
+                    <a href="#" class="logo-link">
+                        <img src="ceo logo.png" alt="Company Logo" class="nav-logo">
+                        <h2 class="logo-text">Youth CEOs<span> Network of Zimbabwe</span></h2>
+                    </a>
+                </div>
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="aboutus.html">About Us</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="joinus.html" class="btn">Join Us</a></li>
+                    <li><a href="contact.html" class="active">Contact</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+    
+    <section class="hero hero-small">
+        <video autoplay muted loop playsinline class="hero-video">
+            <source src="./hero-video.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <div class="hero-overlay">
+            <div class="container">
+                <h1>Get In Touch <br> <span>With Our Team.</span></h1>
+                <p>Have questions or need assistance? We're here to help. Reach out to us and let's start a conversation.</p>
+                
+                <div class="hero-btns">
+                    <a href="#contact-form" class="btn-primary">Send Message <i class="fas fa-arrow-right"></i></a>
+                    <a href="joinus.html" class="btn-secondary">Join Us</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <main>
+        <section class="contact-section">
+            <div class="container">
+                <h1>Contact Us</h1>
+                <p>We'd love to hear from you. Send us a message and we'll respond as soon as possible.</p>
+                
+                <!-- ✅ ADD THIS MISSING DIV ✅ -->
+                <div id="formStatus" style="max-width: 600px; margin: 0 auto 20px auto;"></div>
+                
+                <form id="contactForm" class="contact-form">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" name="subject" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit" id="submitBtn">Send Message</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="minimal-footer">
+        <div class="container text-center">
+            <div class="footer-logo-wrap">
+                <img src="ceo logo.png" alt="Logo" class="footer-main-logo">
+                <h2 class="footer-brand-name">Youth CEOs Network of Zimbabwe</h2>
+            </div>
+            <div class="footer-social-circles">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+            <p class="copyright-text">© 2026 – Youth CEOs Network of Zimbabwe & Nam Inc.  All Rights Reserved</p>
+        </div>
+    </footer>
+
+    <script>
+        // Hamburger Menu Toggle
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+
+        if (hamburger && navLinks) {
+            hamburger.addEventListener('click', () => {
+                hamburger.classList.toggle('active');
+                navLinks.classList.toggle('active');
+            });
+
+            // Close menu when a link is clicked
+            const links = navLinks.querySelectorAll('a');
+            links.forEach(link => {
+                link.addEventListener('click', () => {
+                    hamburger.classList.remove('active');
+                    navLinks.classList.remove('active');
+                });
+            });
+        }
+    </script>
+
+    <script>
+        // Your Google Script URL
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwNkDlYMUvrtl-65Jo7d2RkkISTh4jrDNNWJHcqNbVIo3RXN2kwbuL_I_LL9E2TAOdO/exec';
+        
+        const form = document.getElementById('contactForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const statusDiv = document.getElementById('formStatus');
+        
+        function showMessage(message, type, isAutoReply = false) {
+            const autoReplyNote = isAutoReply ? '<br><small style="font-size: 12px;">A confirmation email has been sent to your inbox.</small>' : '';
+            statusDiv.innerHTML = `
+                <div style="padding: 15px; border-radius: 5px; background: ${type === 'success' ? '#4CAF50' : '#f44336'}; color: white; text-align: center; font-weight: 500;">
+                    ${type === 'success' ? '✅' : '❌'} ${message}${autoReplyNote}
+                </div>
+            `;
+            statusDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            if (type === 'success') {
+                setTimeout(() => { statusDiv.innerHTML = ''; }, 8000);
+            }
+        }
+        
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Sending...';
+            submitBtn.style.opacity = '0.7';
+            statusDiv.innerHTML = '';
+            
+            const formData = new FormData(form);
+            const data = new URLSearchParams();
+            for (let [key, value] of formData.entries()) {
+                data.append(key, value);
+            }
+            
+            try {
+                const response = await fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    body: data,
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' }
+                });
+                
+                if (response.ok) {
+                    showMessage('Your message has been sent successfully!', 'success', true);
+                    form.reset();
+                } else {
+                    showMessage('Something went wrong. Please try again or call us directly.', 'error');
+                }
+            } catch (err) {
+                console.error('Submission error:', err);
+                showMessage('Network error. Please check your connection and try again.', 'error');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Send Message';
+                submitBtn.style.opacity = '1';
+            }
+        });
+    </script>
+</body>
+</html>
